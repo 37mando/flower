@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💖</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+        height: 100%;
+        overflow: hidden;
+        font-family: Georgia, 'Times New Roman', serif;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #garden {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom,
+            #ffe6f2 0%, #ffd9ec 45%, #ffe9d6 68%, #d8f0c8 70%, #b8e39a 100%);
+        cursor: pointer;
+    }
+
+    header {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        text-align: center;
+        padding: 28px 16px 0;
+        pointer-events: none;
+        z-index: 10;
+    }
+    h1 {
+        color: #d63384;
+        font-size: clamp(1.5rem, 5vw, 2.4rem);
+        text-shadow: 0 2px 8px rgba(255,255,255,.8);
+    }
+    #hint {
+        color: #a3557f;
+        font-size: clamp(.9rem, 3vw, 1.1rem);
+        margin-top: 8px;
+        font-style: italic;
+        transition: opacity 1s;
+    }
+    #counter {
+        color: #c06a99;
+        font-size: .95rem;
+        margin-top: 6px;
+        min-height: 1.2em;
+    }
+
+    /* ---- flowers ---- */
+    .flower {
+        position: absolute;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+    .stem {
+        position: absolute;
+        bottom: 0; left: 50%;
+        width: 5px;
+        transform: translateX(-50%);
+        background: linear-gradient(to top, #3e8948, #5cb85c);
+        border-radius: 3px;
+        transform-origin: bottom;
+        animation: grow .9s ease-out both;
+    }
+    .leaf {
+        position: absolute;
+        width: 22px; height: 12px;
+        background: #4ca64c;
+        border-radius: 0 100% 0 100%;
+        animation: leafout .6s .5s ease-out both;
+    }
+    .leaf.left  { transform-origin: right center; right: 50%; }
+    .leaf.right { transform-origin: left center;  left: 50%;
+                  border-radius: 100% 0 100% 0; }
+    .head {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: bloom .8s .55s cubic-bezier(.18,.89,.32,1.28) both,
+                   sway 4s 1.4s ease-in-out infinite;
+    }
+    @keyframes grow    { from { transform: translateX(-50%) scaleY(0); }
+                         to   { transform: translateX(-50%) scaleY(1); } }
+    @keyframes leafout { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes bloom   { from { transform: translate(-50%,-50%) scale(0) rotate(-90deg); }
+                         to   { transform: translate(-50%,-50%) scale(1) rotate(0); } }
+    @keyframes sway    { 0%,100% { transform: translate(-50%,-50%) rotate(-4deg); }
+                         50%     { transform: translate(-50%,-50%) rotate(4deg); } }
+
+    /* ---- floating petals ---- */
+    .petalfall {
+        position: absolute;
+        top: -30px;
+        font-size: 18px;
+        pointer-events: none;
+        animation: fall linear both;
+        z-index: 5;
+    }
+    @keyframes fall {
+        to { transform: translateY(110vh) rotate(360deg); opacity: .6; }
+    }
+
+    /* ---- controls ---- */
+    #controls {
+        position: absolute;
+        bottom: 22px; left: 0; right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        z-index: 10;
+    }
+    button {
+        padding: 13px 22px;
+        font-size: 1rem;
+        font-family: inherit;
+        background: #ff66b2;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(214, 51, 132, .35);
+        transition: transform .2s, background .2s;
+    }
+    button:hover  { background: #e60073; transform: scale(1.07); }
+    button:active { transform: scale(.96); }
+    #clearBtn { background: #c9a3b8; box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+    #clearBtn:hover { background: #b58aa5; }
+
+    /* ---- love note ---- */
+    #note {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: rgba(255,255,255,.95);
+        border-radius: 18px;
+        padding: 32px 36px;
+        max-width: min(85vw, 380px);
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(214, 51, 132, .3);
+        transition: transform .5s cubic-bezier(.18,.89,.32,1.28);
+        z-index: 20;
+    }
+    #note.show { transform: translate(-50%, -50%) scale(1); }
+    #note h2 { color: #d63384; margin-bottom: 12px; font-size: 1.4rem; }
+    #note p  { color: #7a4a63; line-height: 1.6; }
+    #note small { display: block; margin-top: 14px; color: #c06a99; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="garden">
+    <header>
+        <h1>For My Beautiful Love 💕</h1>
+        <p id="hint">Tap anywhere to plant a flower 🌸</p>
+        <p id="counter"></p>
+    </header>
+
+    <div id="note">
+        <h2>💐 A bouquet, just for you</h2>
+        <p>Every flower in this garden grew from a moment I thought of you.
+           And I think of you all the time.</p>
+        <small>tap to close</small>
+    </div>
+
+    <div id="controls">
+        <button id="bouquetBtn">Surprise 💐</button>
+        <button id="clearBtn">New garden 🌱</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    const garden  = document.getElementById('garden');
+    const hint    = document.getElementById('hint');
+    const counter = document.getElementById('counter');
+    const note    = document.getElementById('note');
+    let planted = 0;
+
+    const PALETTES = [
+        { petals: '#ff8fc7', center: '#ffd23f' },
+        { petals: '#ff5c8a', center: '#fff0a8' },
+        { petals: '#c084fc', center: '#fde047' },
+        { petals: '#ff9d5c', center: '#8a3324' },
+        { petals: '#f9739b', center: '#ffe08a' },
+        { petals: '#ffffff', center: '#ffcb2e' },
+        { petals: '#ffb3d9', center: '#e75480' },
+    ];
+
+    function flowerHeadSVG(size, palette, petalCount) {
+        const cx = 50, cy = 50, r = 16;
+        let petals = '';
+        for (let i = 0; i < petalCount; i++) {
+            const angle = (360 / petalCount) * i;
+            petals += `<ellipse cx="${cx}" cy="22" rx="13" ry="24"
+                fill="${palette.petals}" stroke="rgba(0,0,0,.06)"
+                transform="rotate(${angle} ${cx} ${cy})"/>`;
+        }
+        return `<svg class="head" width="${size}" height="${size}" viewBox="0 0 100 100">
+            ${petals}
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${palette.center}"
+                stroke="rgba(0,0,0,.1)"/>
+        </svg>`;
+    }
+
+    function plantFlower(x, y) {
+        const stemH   = 60 + Math.random() * 90;
+        const size    = 44 + Math.random() * 36;
+        const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        const petalCount = 5 + Math.floor(Math.random() * 4);
+
+        const f = document.createElement('div');
+        f.className = 'flower';
+        f.style.left = x + 'px';
+        f.style.top  = (y - stemH) + 'px';
+        f.style.height = stemH + 'px';
+
+        f.innerHTML = `
+            <div class="stem" style="height:${stemH}px"></div>
+            <div class="leaf left"  style="bottom:${stemH * 0.35}px"></div>
+            <div class="leaf right" style="bottom:${stemH * 0.55}px"></div>
+            ${flowerHeadSVG(size, palette, petalCount)}`;
+
+        garden.appendChild(f);
+        planted++;
+        counter.textContent = planted === 1
+            ? '1 flower, grown with love'
+            : planted + ' flowers, grown with love';
+        if (planted >= 3) hint.style.opacity = '0';
+    }
+
+    garden.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button') || e.target.closest('#note')) return;
+        // keep flowers out of the header area
+        const y = Math.max(e.clientY, 160);
+        plantFlower(e.clientX, y);
+    });
+
+    // ---- bouquet surprise ----
+    document.getElementById('bouquetBtn').addEventListener('click', function () {
+        const w = garden.clientWidth;
+        const baseY = garden.clientHeight - 90;
+        const count = Math.min(9, Math.max(5, Math.floor(w / 90)));
+        for (let i = 0; i < count; i++) {
+            setTimeout(function () {
+                const x = w * (0.12 + 0.76 * (i / (count - 1))) + (Math.random() * 30 - 15);
+                plantFlower(x, baseY + Math.random() * 40);
+            }, i * 160);
+        }
+        setTimeout(function () { note.classList.add('show'); }, count * 160 + 500);
+    });
+
+    note.addEventListener('pointerdown', function (e) {
+        note.classList.remove('show');
+        e.stopPropagation();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', function () {
+        document.querySelectorAll('.flower').forEach(function (el) { el.remove(); });
+        planted = 0;
+        counter.textContent = '';
+        hint.style.opacity = '1';
+        note.classList.remove('show');
+    });
+
+    // ---- ambient falling petals ----
+    const PETALS = ['🌸', '💮', '🌺', '💗', '🌷'];
+    function dropPetal() {
+        const p = document.createElement('div');
+        p.className = 'petalfall';
+        p.textContent = PETALS[Math.floor(Math.random() * PETALS.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.fontSize = 12 + Math.random() * 14 + 'px';
+        p.style.animationDuration = 6 + Math.random() * 7 + 's';
+        garden.appendChild(p);
+        p.addEventListener('animationend', function () { p.remove(); });
+    }
+    setInterval(dropPetal, 1400);
+    for (let i = 0; i < 4; i++) setTimeout(dropPetal, i * 400);
+})();
+</script>
+</body>
+</html>
