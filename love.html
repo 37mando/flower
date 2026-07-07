@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hei my Berry cherry 🐰🍒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe0ec 0%, #ffb3d1 50%, #ff99c8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Floating bunnies and cherries */
+        .floaty {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(-15deg);
+            }
+            100% {
+                transform: translateY(-15vh) rotate(15deg);
+            }
+        }
+
+        .bouncy {
+            position: absolute;
+            font-size: 2.5rem;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: bounce 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0) scale(1); }
+            to   { transform: translateY(-25px) scale(1.15); }
+        }
+
+        .message {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 45px 40px;
+            border-radius: 40px;
+            box-shadow: 0 10px 40px rgba(214, 51, 132, 0.35);
+            backdrop-filter: blur(4px);
+            max-width: 90vw;
+        }
+
+        .message h1 {
+            color: #d63384;
+            font-size: clamp(2rem, 7vw, 4rem);
+            margin-bottom: 20px;
+            animation: pop 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1); }
+            to   { transform: scale(1.07); }
+        }
+
+        .emoji-row {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin: 15px 0;
+            letter-spacing: 5px;
+        }
+
+        .message h2 {
+            color: #e60073;
+            font-size: clamp(1.5rem, 5.5vw, 3rem);
+            margin-top: 20px;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 8px rgba(255, 105, 180, 0.5); }
+            to   { text-shadow: 0 0 22px rgba(255, 20, 147, 0.9); }
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #c2185b;
+            font-size: 1rem;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        <h1>Hei my Berry cherry 🍒</h1>
+        <div class="emoji-row">🐰🍒🐰🍒🐰🍒🐰🍒🐰</div>
+        <div class="emoji-row">🍒🐰🍒🐰🍒🐰🍒🐰🍒</div>
+        <h2>I love you Bervine 💕</h2>
+        <div class="emoji-row">🐰💗🍒💗🐰💗🍒💗🐰</div>
+        <a class="back-link" href="index.html">← back to the flowers 🌸</a>
+    </div>
+
+    <script>
+        const emojis = ['🐰', '🍒', '🐰', '🍒', '💗', '🐇'];
+
+        // Floating up bunnies & cherries
+        for (let i = 0; i < 40; i++) {
+            const e = document.createElement('div');
+            e.className = 'floaty';
+            e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.fontSize = (1.4 + Math.random() * 2.2) + 'rem';
+            e.style.animationDuration = (7 + Math.random() * 10) + 's';
+            e.style.animationDelay = -Math.random() * 17 + 's';
+            document.body.appendChild(e);
+        }
+
+        // Bouncing bunnies & cherries scattered around
+        for (let i = 0; i < 20; i++) {
+            const e = document.createElement('div');
+            e.className = 'bouncy';
+            e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 95 + 'vw';
+            e.style.top = Math.random() * 95 + 'vh';
+            e.style.fontSize = (1.6 + Math.random() * 2) + 'rem';
+            e.style.animationDelay = -Math.random() * 2 + 's';
+            document.body.appendChild(e);
+        }
+    </script>
+</body>
+</html>

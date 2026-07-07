@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise For You 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 40%, #ff8cc6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Floating flowers in the background */
+        .flower {
+            position: absolute;
+            top: -10%;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+
+        /* Static flowers scattered on the backside */
+        .flower-static {
+            position: absolute;
+            font-size: 2.5rem;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.5;
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes sway {
+            from { transform: rotate(-12deg) scale(1); }
+            to   { transform: rotate(12deg) scale(1.15); }
+        }
+
+        .center-box {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .center-box h1 {
+            color: #c2185b;
+            font-size: clamp(1.6rem, 5vw, 3rem);
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.7);
+        }
+
+        .click-btn {
+            padding: 22px 55px;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: bold;
+            font-family: inherit;
+            color: white;
+            background: linear-gradient(45deg, #ff4d94, #ff1a75);
+            border: 4px solid white;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(230, 0, 115, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: heartbeat 1.4s ease-in-out infinite;
+        }
+
+        .click-btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 12px 35px rgba(230, 0, 115, 0.65);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%      { transform: scale(1.06); }
+            20%      { transform: scale(1); }
+            30%      { transform: scale(1.06); }
+            40%      { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="center-box">
+        <h1>🌸 Something special is waiting for you... 🌸</h1>
+        <button class="click-btn" onclick="window.location.href='love.html'">Click Here 💗</button>
+    </div>
+
+    <script>
+        const flowers = ['🌸', '🌺', '🌷', '🌹', '💮', '🏵️', '🌼', '💐'];
+
+        // Falling flowers
+        for (let i = 0; i < 35; i++) {
+            const f = document.createElement('div');
+            f.className = 'flower';
+            f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.fontSize = (1.4 + Math.random() * 2) + 'rem';
+            f.style.animationDuration = (6 + Math.random() * 9) + 's';
+            f.style.animationDelay = -Math.random() * 15 + 's';
+            document.body.appendChild(f);
+        }
+
+        // Scattered swaying flowers in the backside
+        for (let i = 0; i < 25; i++) {
+            const f = document.createElement('div');
+            f.className = 'flower-static';
+            f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            f.style.left = Math.random() * 95 + 'vw';
+            f.style.top = Math.random() * 95 + 'vh';
+            f.style.fontSize = (1.8 + Math.random() * 2.5) + 'rem';
+            f.style.animationDelay = -Math.random() * 4 + 's';
+            document.body.appendChild(f);
+        }
+    </script>
+</body>
+</html>
