@@ -1,138 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Surprise For You 💖</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ✨</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html, body {
-            height: 100%;
-            overflow: hidden;
-            font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
-        }
+    html, body {
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #14060f;
+    }
 
-        body {
-            background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 40%, #ff8cc6 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
+    /* ---------- Aurora background ---------- */
+    .aurora {
+        position: fixed;
+        inset: -20%;
+        z-index: 0;
+        filter: blur(90px);
+        opacity: 0.75;
+    }
+    .blob {
+        position: absolute;
+        border-radius: 50%;
+        mix-blend-mode: screen;
+        animation: drift ease-in-out infinite alternate;
+    }
+    .blob:nth-child(1) { width: 55vmax; height: 55vmax; left: -10%; top: -15%; background: radial-gradient(circle, #ff2e88, transparent 65%); animation-duration: 13s; }
+    .blob:nth-child(2) { width: 50vmax; height: 50vmax; right: -12%; top: 5%;  background: radial-gradient(circle, #7b2dff, transparent 65%); animation-duration: 17s; }
+    .blob:nth-child(3) { width: 60vmax; height: 60vmax; left: 15%; bottom: -25%; background: radial-gradient(circle, #ff6ec7, transparent 65%); animation-duration: 21s; }
+    .blob:nth-child(4) { width: 40vmax; height: 40vmax; right: 15%; bottom: -10%; background: radial-gradient(circle, #ff9e5e, transparent 65%); animation-duration: 15s; }
 
-        /* Floating flowers in the background */
-        .flower {
-            position: absolute;
-            top: -10%;
-            font-size: 2rem;
-            animation: fall linear infinite;
-            user-select: none;
-            pointer-events: none;
-            opacity: 0.85;
-        }
+    @keyframes drift {
+        from { transform: translate(0, 0) scale(1); }
+        to   { transform: translate(8vmax, -6vmax) scale(1.25); }
+    }
 
-        @keyframes fall {
-            0% {
-                transform: translateY(-10vh) rotate(0deg);
-            }
-            100% {
-                transform: translateY(115vh) rotate(360deg);
-            }
-        }
+    /* ---------- Particle canvas ---------- */
+    #petals {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+    }
 
-        /* Static flowers scattered on the backside */
-        .flower-static {
-            position: absolute;
-            font-size: 2.5rem;
-            user-select: none;
-            pointer-events: none;
-            opacity: 0.5;
-            animation: sway 4s ease-in-out infinite alternate;
-        }
+    /* ---------- Center stage ---------- */
+    .stage {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1200px;
+    }
 
-        @keyframes sway {
-            from { transform: rotate(-12deg) scale(1); }
-            to   { transform: rotate(12deg) scale(1.15); }
-        }
+    .card {
+        text-align: center;
+        padding: clamp(40px, 7vw, 80px) clamp(30px, 8vw, 100px);
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow:
+            0 30px 80px rgba(0, 0, 0, 0.45),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        transform-style: preserve-3d;
+        transition: transform 0.15s ease-out;
+        max-width: 92vw;
+    }
 
-        .center-box {
-            text-align: center;
-            z-index: 10;
-        }
+    .eyebrow {
+        color: rgba(255, 255, 255, 0.65);
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        font-size: clamp(0.65rem, 2vw, 0.85rem);
+        margin-bottom: 22px;
+        transform: translateZ(30px);
+    }
 
-        .center-box h1 {
-            color: #c2185b;
-            font-size: clamp(1.6rem, 5vw, 3rem);
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.7);
-        }
+    h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 500;
+        font-size: clamp(2rem, 6.5vw, 4.2rem);
+        line-height: 1.15;
+        background: linear-gradient(100deg, #fff 20%, #ffb3d9 45%, #ff5ca8 60%, #fff 85%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 5s linear infinite;
+        transform: translateZ(50px);
+        margin-bottom: 14px;
+    }
 
-        .click-btn {
-            padding: 22px 55px;
-            font-size: clamp(1.2rem, 4vw, 1.8rem);
-            font-weight: bold;
-            font-family: inherit;
-            color: white;
-            background: linear-gradient(45deg, #ff4d94, #ff1a75);
-            border: 4px solid white;
-            border-radius: 60px;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(230, 0, 115, 0.45);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            animation: heartbeat 1.4s ease-in-out infinite;
-        }
+    @keyframes shimmer {
+        to { background-position: -220% center; }
+    }
 
-        .click-btn:hover {
-            transform: scale(1.12);
-            box-shadow: 0 12px 35px rgba(230, 0, 115, 0.65);
-        }
+    .sub {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: clamp(0.95rem, 2.6vw, 1.2rem);
+        font-weight: 300;
+        margin-bottom: 42px;
+        transform: translateZ(35px);
+    }
 
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            10%      { transform: scale(1.06); }
-            20%      { transform: scale(1); }
-            30%      { transform: scale(1.06); }
-            40%      { transform: scale(1); }
-        }
-    </style>
+    /* ---------- Button ---------- */
+    .btn-wrap {
+        position: relative;
+        display: inline-block;
+        transform: translateZ(60px);
+    }
+
+    .btn-glow {
+        position: absolute;
+        inset: -4px;
+        border-radius: 999px;
+        background: conic-gradient(from var(--angle, 0deg), #ff2e88, #ff9e5e, #ff6ec7, #7b2dff, #ff2e88);
+        animation: spin 3.5s linear infinite;
+        filter: blur(10px);
+        opacity: 0.9;
+    }
+
+    @property --angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+    }
+
+    @keyframes spin {
+        to { --angle: 360deg; }
+    }
+
+    .click-btn {
+        position: relative;
+        padding: 20px 64px;
+        font-size: clamp(1.05rem, 3vw, 1.35rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        font-family: inherit;
+        color: #fff;
+        background: rgba(20, 6, 15, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .click-btn:hover {
+        transform: scale(1.07);
+        background: rgba(255, 46, 136, 0.35);
+    }
+
+    .click-btn:active { transform: scale(0.97); }
+
+    /* ---------- Transition overlay ---------- */
+    .fade {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #fff0f7;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.9s ease;
+    }
+    .fade.on { opacity: 1; pointer-events: all; }
+
+    .hint {
+        position: fixed;
+        bottom: 26px;
+        width: 100%;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        z-index: 2;
+        animation: fadeInOut 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeInOut {
+        0%, 100% { opacity: 0.25; }
+        50%      { opacity: 0.8; }
+    }
+</style>
 </head>
 <body>
-    <div class="center-box">
-        <h1>🌸 Something special is waiting for you... 🌸</h1>
-        <button class="click-btn" onclick="window.location.href='love.html'">Click Here 💗</button>
+    <div class="aurora">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
     </div>
 
-    <script>
-        const flowers = ['🌸', '🌺', '🌷', '🌹', '💮', '🏵️', '🌼', '💐'];
+    <canvas id="petals"></canvas>
 
-        // Falling flowers
-        for (let i = 0; i < 35; i++) {
-            const f = document.createElement('div');
-            f.className = 'flower';
-            f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-            f.style.left = Math.random() * 100 + 'vw';
-            f.style.fontSize = (1.4 + Math.random() * 2) + 'rem';
-            f.style.animationDuration = (6 + Math.random() * 9) + 's';
-            f.style.animationDelay = -Math.random() * 15 + 's';
-            document.body.appendChild(f);
-        }
+    <div class="stage">
+        <div class="card" id="card">
+            <div class="eyebrow">✦ a little universe, made for you ✦</div>
+            <h1>Something special<br>is blooming for you</h1>
+            <p class="sub">Take a breath… and open your surprise</p>
+            <span class="btn-wrap">
+                <span class="btn-glow"></span>
+                <button class="click-btn" id="go">Click Here 💗</button>
+            </span>
+        </div>
+    </div>
 
-        // Scattered swaying flowers in the backside
-        for (let i = 0; i < 25; i++) {
-            const f = document.createElement('div');
-            f.className = 'flower-static';
-            f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-            f.style.left = Math.random() * 95 + 'vw';
-            f.style.top = Math.random() * 95 + 'vh';
-            f.style.fontSize = (1.8 + Math.random() * 2.5) + 'rem';
-            f.style.animationDelay = -Math.random() * 4 + 's';
-            document.body.appendChild(f);
+    <div class="hint">move your finger · watch the petals dance</div>
+    <div class="fade" id="fade"></div>
+
+<script>
+(() => {
+    const canvas = document.getElementById('petals');
+    const ctx = canvas.getContext('2d');
+    let W, H, DPR;
+
+    function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.width = innerWidth * DPR;
+        H = canvas.height = innerHeight * DPR;
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    // Pointer parallax target
+    let px = 0, py = 0, tx = 0, ty = 0;
+    function pointer(x, y) {
+        tx = (x / innerWidth - 0.5) * 2;
+        ty = (y / innerHeight - 0.5) * 2;
+    }
+    addEventListener('pointermove', e => pointer(e.clientX, e.clientY));
+    addEventListener('touchmove', e => pointer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+
+    // Petals with depth (z: 0 = far, 1 = near)
+    const PETALS = 90;
+    const petals = [];
+    const glyphs = ['🌸', '🌺', '🌷', '✿', '❀', '💮'];
+    for (let i = 0; i < PETALS; i++) {
+        petals.push({
+            x: Math.random(),
+            y: Math.random(),
+            z: Math.random(),
+            g: glyphs[Math.floor(Math.random() * glyphs.length)],
+            r: Math.random() * Math.PI * 2,
+            rs: (Math.random() - 0.5) * 0.02,
+            sway: Math.random() * Math.PI * 2,
+            sp: 0.0004 + Math.random() * 0.001
+        });
+    }
+
+    let t = 0;
+    function frame() {
+        t += 0.016;
+        px += (tx - px) * 0.05;
+        py += (ty - py) * 0.05;
+
+        ctx.clearRect(0, 0, W, H);
+        for (const p of petals) {
+            p.y += p.sp * (0.4 + p.z);
+            p.r += p.rs;
+            if (p.y > 1.08) { p.y = -0.08; p.x = Math.random(); }
+
+            const depth = 0.25 + p.z * 0.75;
+            const parX = px * (p.z * 60 - 30) * DPR;
+            const parY = py * (p.z * 40 - 20) * DPR;
+            const sx = (p.x + Math.sin(t * 0.7 + p.sway) * 0.02) * W + parX;
+            const sy = p.y * H + parY;
+            const size = (10 + p.z * 26) * DPR;
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(p.r);
+            // fake 3D flip: squash horizontally with a cosine
+            ctx.scale(Math.abs(Math.cos(t + p.sway)) * 0.6 + 0.4, 1);
+            ctx.globalAlpha = 0.35 + depth * 0.65;
+            ctx.font = size + 'px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.g, 0, 0);
+            ctx.restore();
         }
-    </script>
+        requestAnimationFrame(frame);
+    }
+    frame();
+
+    // 3D card tilt
+    const card = document.getElementById('card');
+    addEventListener('pointermove', e => {
+        const rx = (e.clientY / innerHeight - 0.5) * -10;
+        const ry = (e.clientX / innerWidth - 0.5) * 14;
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    // Heart burst + transition
+    const fade = document.getElementById('fade');
+    document.getElementById('go').addEventListener('click', e => {
+        const burst = 26;
+        for (let i = 0; i < burst; i++) {
+            const h = document.createElement('div');
+            h.textContent = ['💗', '💖', '💕', '🌸'][i % 4];
+            const a = (i / burst) * Math.PI * 2;
+            const d = 90 + Math.random() * 160;
+            h.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;z-index:60;font-size:${16 + Math.random() * 22}px;pointer-events:none;transition:transform 1s cubic-bezier(.17,.67,.3,1),opacity 1s ease;`;
+            document.body.appendChild(h);
+            requestAnimationFrame(() => {
+                h.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(0.3) rotate(${(Math.random() - 0.5) * 240}deg)`;
+                h.style.opacity = '0';
+            });
+        }
+        fade.classList.add('on');
+        setTimeout(() => location.href = 'love.html', 900);
+    });
+})();
+</script>
 </body>
 </html>
