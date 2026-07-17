@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Picking Red Flowers 🌷</title>
+<style>
+  html,body{margin:0;padding:0;background:#1c1626;height:100%;display:flex;align-items:center;justify-content:center}
+  svg{max-width:100%;max-height:100vh;display:block;border-radius:0}
+</style>
+</head>
+<body>
+<svg id="scene" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#ffd9e9"/>
+      <stop offset="0.5" stop-color="#ffeadf"/>
+      <stop offset="1"   stop-color="#fff8e7"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ed489"/>
+      <stop offset="1" stop-color="#63ac59"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4e5a9"/>
+      <stop offset="1" stop-color="#a3d18c"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0"   stop-color="#fff3b0" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#ffe89a" stop-opacity="0.55"/>
+      <stop offset="1"   stop-color="#ffe89a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9c4d8"/>
+      <stop offset="1" stop-color="#f2a7c3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ======================= BACKGROUND ======================= -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="1060" cy="140" r="190" fill="url(#sunGlow)"/>
+  <circle cx="1060" cy="140" r="52" fill="#ffe27a"/>
+
+  <g id="clouds" fill="#ffffff" opacity="0.9">
+    <g id="cloud1"><ellipse cx="0" cy="0" rx="62" ry="22"/><ellipse cx="-40" cy="8" rx="40" ry="16"/><ellipse cx="42" cy="8" rx="44" ry="17"/></g>
+    <g id="cloud2"><ellipse cx="0" cy="0" rx="50" ry="18"/><ellipse cx="-34" cy="7" rx="32" ry="13"/><ellipse cx="34" cy="7" rx="34" ry="14"/></g>
+    <g id="cloud3"><ellipse cx="0" cy="0" rx="40" ry="14"/><ellipse cx="-26" cy="6" rx="26" ry="11"/><ellipse cx="27" cy="6" rx="27" ry="11"/></g>
+  </g>
+
+  <path d="M -20 560 Q 300 460 640 545 Q 980 620 1300 520 L 1300 720 L -20 720 Z" fill="url(#hill)"/>
+  <path d="M -20 600 Q 320 555 700 590 Q 1000 615 1300 585 L 1300 720 L -20 720 Z" fill="url(#meadow)"/>
+
+  <!-- flowers behind the girl -->
+  <g id="flowersBack"></g>
+
+  <!-- ======================= GIRL ======================= -->
+  <!-- origin: hip point; feet at local y=95 -->
+  <g id="girl">
+    <g id="girlBob">
+      <!-- legs -->
+      <g id="legBack">
+        <line x1="-6" y1="8" x2="-6" y2="86" stroke="#f0c8a8" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="-2" cy="90" rx="13" ry="7" fill="#a45463"/>
+      </g>
+      <g id="legFront">
+        <line x1="8" y1="8" x2="8" y2="86" stroke="#f7d3b3" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="12" cy="90" rx="13" ry="7" fill="#c46a7d"/>
+      </g>
+
+      <!-- upper body: rotates at the hips when she bends down -->
+      <g id="upper">
+        <!-- hair behind body -->
+        <path id="hairBack" d="M -4 -128 C -42 -122 -46 -80 -42 -46 C -40 -18 -46 6 -34 18 C -22 24 -12 8 -16 -12 C -18 -34 -14 -60 -8 -78 Z" fill="#2a1a12"/>
+
+        <!-- back arm (hangs, swings while walking) -->
+        <g id="armBack">
+          <line x1="0" y1="0" x2="0" y2="52" stroke="#eec2a2" stroke-width="11" stroke-linecap="round" transform="translate(-10,-62)"/>
+        </g>
+
+        <!-- dress -->
+        <path d="M 2 -84 C -16 -80 -22 -62 -24 -44 C -27 -20 -38 4 -44 22 C -20 34 24 34 44 20 C 36 2 29 -20 26 -44 C 24 -64 18 -80 2 -84 Z" fill="url(#dress)"/>
+        <path d="M -30 -2 C -14 6 16 6 30 -4" fill="none" stroke="#e793b4" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <path d="M -37 14 C -16 24 18 24 38 12" fill="none" stroke="#e793b4" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <!-- puff sleeves -->
+        <circle cx="-10" cy="-64" r="13" fill="#f6b6cf"/>
+        <circle cx="13"  cy="-64" r="13" fill="#f9c4d8"/>
+
+        <!-- neck + head -->
+        <line x1="3" y1="-84" x2="3" y2="-96" stroke="#f7d3b3" stroke-width="10" stroke-linecap="round"/>
+        <g id="head">
+          <circle cx="6" cy="-118" r="26" fill="#f9d9ba"/>
+          <!-- hair on top -->
+          <path d="M -20 -116 C -24 -146 4 -152 16 -148 C 34 -142 36 -122 32 -112 C 28 -124 20 -134 8 -134 C 12 -128 12 -122 10 -118 C 2 -132 -12 -132 -20 -116 Z" fill="#31201a"/>
+          <path d="M -20 -118 C -26 -96 -24 -78 -30 -64 C -20 -66 -12 -80 -14 -100 Z" fill="#31201a"/>
+          <!-- ear + gold hoop -->
+          <circle cx="-13" cy="-113" r="5" fill="#f2c9a4"/>
+          <circle cx="-13" cy="-106" r="4" fill="none" stroke="#e8b64a" stroke-width="2"/>
+          <!-- face: looking right -->
+          <g id="eyeOpen">
+            <ellipse cx="18" cy="-120" rx="3.6" ry="5" fill="#241812"/>
+            <circle cx="19.2" cy="-122" r="1.3" fill="#fff"/>
+            <path d="M 12 -130 Q 18 -134 24 -130" fill="none" stroke="#241812" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g id="eyeWink" visibility="hidden">
+            <path d="M 13 -119 Q 18 -114 23 -119" fill="none" stroke="#241812" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 12 -131 Q 18 -135 24 -131" fill="none" stroke="#241812" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- blush + lips like the selfie -->
+          <ellipse cx="12" cy="-108" rx="6.5" ry="3.8" fill="#f79bb0" opacity="0.75"/>
+          <ellipse cx="27" cy="-110" rx="4.6" ry="3.4" fill="#e2606e"/>
+        </g>
+
+        <!-- front arm: pivots at shoulder, carries the bouquet -->
+        <g id="armFront">
+          <g transform="translate(14,-62)">
+            <line x1="0" y1="0" x2="4" y2="54" stroke="#f7d3b3" stroke-width="11" stroke-linecap="round"/>
+            <!-- gold bracelet -->
+            <line x1="1.2" y1="40" x2="6.2" y2="41" stroke="#e8b64a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="4.5" cy="56" r="6.5" fill="#f7d3b3"/>
+            <!-- bouquet grows as she picks -->
+            <g id="bouquet" transform="translate(4,56)">
+              <g id="bq1" visibility="hidden">
+                <line x1="0" y1="0" x2="6" y2="-34" stroke="#3f8f3f" stroke-width="3.4" stroke-linecap="round"/>
+                <g transform="translate(6,-38)"><circle r="9" fill="#e0301e"/><circle r="8" cx="-5" cy="-4" fill="#f0402c"/><circle r="8" cx="5" cy="-4" fill="#c9271b"/><circle r="3.4" fill="#4a1508" cy="-2"/></g>
+              </g>
+              <g id="bq2" visibility="hidden">
+                <line x1="0" y1="0" x2="-8" y2="-30" stroke="#3f8f3f" stroke-width="3.4" stroke-linecap="round"/>
+                <g transform="translate(-9,-34)"><circle r="8" fill="#f0402c"/><circle r="7" cx="-4" cy="-4" fill="#e0301e"/><circle r="7" cx="4" cy="-4" fill="#ff5a43"/><circle r="3" fill="#4a1508" cy="-2"/></g>
+              </g>
+              <g id="bq3" visibility="hidden">
+                <line x1="0" y1="0" x2="0" y2="-42" stroke="#3f8f3f" stroke-width="3.4" stroke-linecap="round"/>
+                <g transform="translate(0,-46)"><circle r="8.6" fill="#c9271b"/><circle r="7.6" cx="-4" cy="-4" fill="#f0402c"/><circle r="7.6" cx="4" cy="-4" fill="#e0301e"/><circle r="3.2" fill="#4a1508" cy="-2"/></g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- flowers in front of the girl (parallax) -->
+  <g id="flowersFront"></g>
+
+  <!-- butterflies, petals, hearts -->
+  <g id="butterflies"></g>
+  <g id="petals"></g>
+  <g id="hearts"></g>
+</svg>
+
+<script>
+"use strict";
+/* ---------- deterministic PRNG so every render is identical ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const rnd = mulberry32(20260717);
+
+const svg = document.getElementById('scene');
+const NS  = 'http://www.w3.org/2000/svg';
+const $   = id => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const easeInOut=p=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const smooth=(t,a,b)=>easeInOut(clamp((t-a)/(b-a),0,1));
+
+/* ---------- build a poppy ---------- */
+function makePoppy(parent,x,y,s,hue){
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('transform',`translate(${x},${y})`);
+  const inner=document.createElementNS(NS,'g');
+  const reds=['#e0301e','#f0402c','#c9271b','#ff5a43'];
+  const c=hue!==undefined?hue:reds[Math.floor(rnd()*reds.length)];
+  inner.innerHTML=
+    `<line x1="0" y1="0" x2="0" y2="${-34*s}" stroke="#3f8f3f" stroke-width="${3.6*s}" stroke-linecap="round"/>`+
+    `<path d="M 0 ${-14*s} q ${-12*s} ${-2*s} ${-14*s} ${-12*s} q ${12*s} ${0} ${14*s} ${8*s} Z" fill="#4d9c48"/>`+
+    `<g transform="translate(0,${-40*s})">`+
+      `<circle r="${9*s}" fill="${c}"/>`+
+      `<circle r="${7.6*s}" cx="${-5*s}" cy="${-4*s}" fill="${c}" opacity="0.85"/>`+
+      `<circle r="${7.6*s}" cx="${5*s}" cy="${-4*s}" fill="${c}" opacity="0.9"/>`+
+      `<circle r="${7*s}" cy="${-7*s}" fill="${c}" opacity="0.8"/>`+
+      `<circle r="${3.2*s}" cy="${-2*s}" fill="#4a1508"/>`+
+    `</g>`;
+  g.appendChild(inner);
+  parent.appendChild(g);
+  return {g,inner,x,y,s,phase:rnd()*Math.PI*2};
+}
+
+/* ---------- decorative meadow flowers ---------- */
+const flowersBack=[], flowersFront=[];
+for(let i=0;i<16;i++){
+  flowersBack.push(makePoppy($('flowersBack'), 30+rnd()*1220, 572+rnd()*30, 0.55+rnd()*0.25));
+}
+/* a few white daisies far back for depth */
+for(let i=0;i<7;i++){
+  const x=60+rnd()*1160,y=566+rnd()*22,s=0.5;
+  const g=document.createElementNS(NS,'g');
+  g.innerHTML=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-16}" stroke="#54994f" stroke-width="2.4"/><circle cx="${x}" cy="${y-19}" r="5" fill="#fff"/><circle cx="${x}" cy="${y-19}" r="2" fill="#f6c34c"/>`;
+  $('flowersBack').appendChild(g);
+}
+for(let i=0;i<14;i++){
+  flowersFront.push(makePoppy($('flowersFront'), 20+rnd()*1240, 640+rnd()*70, 0.9+rnd()*0.5));
+}
+
+/* ---------- the three flowers she picks ---------- */
+const PICK_X=[405,655,885], GROUND_Y=600;
+const targets=PICK_X.map(x=>makePoppy($('flowersBack'),x,GROUND_Y+6,1.05,'#e0301e'));
+
+/* ---------- butterflies ---------- */
+const butterflies=[];
+for(let i=0;i<2;i++){
+  const g=document.createElementNS(NS,'g');
+  const wing='#f8a5c8', wing2='#fbc6dd';
+  g.innerHTML=`<g class="wl"><ellipse cx="-7" cy="-3" rx="8" ry="5.5" fill="${i?wing:wing2}"/></g>`+
+              `<g class="wr"><ellipse cx="7" cy="-3" rx="8" ry="5.5" fill="${i?wing2:wing}"/></g>`+
+              `<ellipse cx="0" cy="0" rx="2.2" ry="6" fill="#5a4632"/>`;
+  $('butterflies').appendChild(g);
+  butterflies.push({g,wl:g.querySelector('.wl'),wr:g.querySelector('.wr'),phase:i*2.4});
+}
+
+/* ---------- drifting petals ---------- */
+const petals=[];
+for(let i=0;i<10;i++){
+  const e=document.createElementNS(NS,'ellipse');
+  e.setAttribute('rx',5);e.setAttribute('ry',2.6);
+  e.setAttribute('fill',i%2?'#f7a9c0':'#f0402c');e.setAttribute('opacity',0.8);
+  $('petals').appendChild(e);
+  petals.push({e,x:rnd()*1280,y:rnd()*720,sp:14+rnd()*20,ph:rnd()*6.28});
+}
+
+/* ---------- hearts for the finale ---------- */
+const hearts=[];
+for(let i=0;i<5;i++){
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d','M0 3 C -6 -4 -14 2 0 12 C 14 2 6 -4 0 3 Z');
+  p.setAttribute('fill',i%2?'#f2637f':'#e0301e');
+  $('hearts').appendChild(p);
+  hearts.push({p,dx:(rnd()-0.5)*120,delay:i*0.22,sway:rnd()*6.28});
+}
+
+/* ================= choreography =================
+   0.0-1.5  walk in            -140 -> 350
+   1.5-3.0  pick flower 1 @ 405
+   3.0-4.3  walk               350 -> 600
+   4.3-5.8  pick flower 2 @ 655
+   5.8-7.0  walk               600 -> 830
+   7.0-8.4  pick flower 3 @ 885
+   8.4-10   stand, raise bouquet, wink, hearts  */
+const WALKS=[[0,1.5,-140,350],[3.0,4.3,350,600],[5.8,7.0,600,830]];
+const PICKS=[[1.5,3.0],[4.3,5.8],[7.0,8.4]];
+const FINALE=8.4;
+
+function girlX(t){
+  for(const[a,b,x0,x1]of WALKS){ if(t<a)break; if(t<=b)return lerp(x0,x1,easeInOut((t-a)/(b-a))); }
+  if(t<WALKS[1][0])return WALKS[0][3];
+  if(t<WALKS[2][0])return WALKS[1][3];
+  return WALKS[2][3];
+}
+function walking(t){ return WALKS.some(([a,b])=>t>=a&&t<=b); }
+
+/* bend amount 0..1 and pick progress for the active pick */
+function pickState(t){
+  for(let i=0;i<3;i++){
+    const[a,b]=PICKS[i];
+    if(t>=a&&t<=b){
+      const p=(t-a)/(b-a);
+      let bend;
+      if(p<0.32)      bend=easeInOut(p/0.32);
+      else if(p<0.55) bend=1;
+      else            bend=1-easeInOut((p-0.55)/0.45);
+      return {i,p,bend};
+    }
+  }
+  return null;
+}
+function pickedCount(t){
+  let n=0;
+  for(let i=0;i<3;i++){const[a,b]=PICKS[i]; if(t>a+(b-a)*0.45)n++;}
+  return n;
+}
+
+/* ---------- main frame renderer ---------- */
+function render(t){
+  t=clamp(t,0,10);
+
+  /* clouds */
+  $('cloud1').setAttribute('transform',`translate(${210+t*7},110)`);
+  $('cloud2').setAttribute('transform',`translate(${620+t*5},175)`);
+  $('cloud3').setAttribute('transform',`translate(${1020+t*6},90)`);
+
+  /* meadow sway */
+  for(const f of [...flowersBack,...flowersFront,...targets]){
+    const a=Math.sin(t*1.9+f.phase)*4;
+    f.inner.setAttribute('transform',`rotate(${a})`);
+  }
+
+  /* girl root */
+  const x=girlX(t), walk=walking(t);
+  const ps=pickState(t);
+  const bend=ps?ps.bend:0;
+  const stride=walk?Math.sin(t*11):0;
+  const bob=walk?Math.abs(Math.cos(t*11))*4:0;
+  const squat=bend*14;
+  $('girl').setAttribute('transform',`translate(${x},${GROUND_Y-95+squat})`);
+  $('girlBob').setAttribute('transform',`translate(0,${-bob})`);
+
+  /* legs */
+  $('legBack' ).setAttribute('transform',`rotate(${ stride*24-bend*10} 0 4)`);
+  $('legFront').setAttribute('transform',`rotate(${-stride*24+bend*16} 0 4)`);
+
+  /* upper body bend at hips */
+  $('upper').setAttribute('transform',`rotate(${bend*52+ (walk?Math.sin(t*11)*1.5:0)} 0 -6)`);
+
+  /* arms */
+  let armF, armB;
+  if(t>=FINALE){
+    const up=smooth(t,FINALE+0.15,FINALE+0.75);
+    const cheer=Math.sin((t-FINALE)*4.2)*6*up;
+    armF=-150*up+cheer;                     /* raise bouquet high */
+    armB=  18*up+Math.sin((t-FINALE)*4.2)*4*up;
+  }else if(ps){
+    armF=bend*45;                            /* reach for the flower */
+    armB=-bend*18;
+  }else{
+    armF=stride*16; armB=-stride*16;
+  }
+  $('armFront').setAttribute('transform',`rotate(${armF} 14 -62)`);
+  $('armBack' ).setAttribute('transform',`rotate(${armB} -10 -62)`);
+
+  /* picked flowers vanish from the ground, appear in the bouquet */
+  const n=pickedCount(t);
+  targets.forEach((f,i)=>{
+    let s=1;
+    if(i<n) s=0;
+    else if(ps&&ps.i===i&&ps.p>0.38) s=clamp(1-(ps.p-0.38)/0.1,0,1);
+    f.g.setAttribute('transform',`translate(${f.x},${f.y}) scale(${s})`);
+    f.g.setAttribute('opacity',s?1:0);
+  });
+  ['bq1','bq2','bq3'].forEach((id,i)=>$(id).setAttribute('visibility',i<n?'visible':'hidden'));
+
+  /* head: little tilt when bending, wink at the end */
+  const headTilt=bend*-14+(t>=FINALE?Math.sin((t-FINALE)*4.2)*3:0);
+  $('head').setAttribute('transform',`rotate(${headTilt} 6 -100)`);
+  const blink=(t>1.05&&t<1.2)||(t>5.15&&t<5.3);
+  const wink=t>=FINALE+0.7;
+  $('eyeOpen').setAttribute('visibility',(wink||blink)?'hidden':'visible');
+  $('eyeWink').setAttribute('visibility',(wink||blink)?'visible':'hidden');
+
+  /* hair sway */
+  $('hairBack').setAttribute('transform',`rotate(${Math.sin(t*2.6)*2+(walk?-4:0)+bend*6} 0 -120)`);
+
+  /* butterflies */
+  butterflies.forEach((b,i)=>{
+    const bx= i? 240+Math.sin(t*0.9+b.phase)*200+t*30 : x+70+Math.sin(t*1.3)*60;
+    const by= i? 300+Math.sin(t*1.7+b.phase)*60        : 380+Math.cos(t*1.1)*50;
+    b.g.setAttribute('transform',`translate(${bx},${by})`);
+    const flap=Math.abs(Math.sin(t*14+b.phase));
+    b.wl.setAttribute('transform',`scale(${0.35+0.65*flap},1)`);
+    b.wr.setAttribute('transform',`scale(${0.35+0.65*flap},1)`);
+  });
+
+  /* petals drifting down */
+  for(const p of petals){
+    const py=(p.y+t*p.sp)%740-10;
+    const px=p.x+Math.sin(t*1.4+p.ph)*26;
+    p.e.setAttribute('cx',px);p.e.setAttribute('cy',py);
+    p.e.setAttribute('transform',`rotate(${Math.sin(t*2+p.ph)*50} ${px} ${py})`);
+  }
+
+  /* hearts in the finale */
+  hearts.forEach(h=>{
+    const ht=t-(FINALE+0.6)-h.delay;
+    if(ht<=0||ht>2.2){h.p.setAttribute('opacity',0);return;}
+    const rise=ht*70;
+    const hx=x+20+h.dx+Math.sin(ht*3+h.sway)*10;
+    const hy=GROUND_Y-260-rise;
+    h.p.setAttribute('opacity',clamp(1.6-ht*0.75,0,1));
+    h.p.setAttribute('transform',`translate(${hx},${hy}) scale(${0.9+ht*0.35})`);
+  });
+}
+
+/* ---------- playback: loops live, or exact-seek for video rendering ---------- */
+window.__seekMode=false;
+window.seekTo=function(t){window.__seekMode=true;render(t);return true;};
+(function loop(){
+  const start=performance.now();
+  function tick(now){
+    if(!window.__seekMode){render(((now-start)/1000)%10);}
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
