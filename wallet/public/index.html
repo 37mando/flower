@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>SharqPay — محفظة شرق‌پاي</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ AUTH ============ -->
+    <section id="screen-auth" class="screen">
+      <div class="auth-hero">
+        <div class="logo">💳</div>
+        <h1>SharqPay</h1>
+        <p data-i18n="tagline">Your wallet. Your ID. Your phone. No bank needed.</p>
+        <button class="lang-toggle" onclick="toggleLang()">عربي / EN</button>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button id="tab-login" class="tab active" onclick="showAuthTab('login')" data-i18n="login">Log in</button>
+          <button id="tab-register" class="tab" onclick="showAuthTab('register')" data-i18n="register">Create account</button>
+        </div>
+
+        <form id="form-login" onsubmit="return doLogin(event)">
+          <label data-i18n="phone">Phone number</label>
+          <input id="login-phone" type="tel" placeholder="09XXXXXXXX" required autocomplete="tel">
+          <label data-i18n="pin">PIN</label>
+          <input id="login-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required>
+          <button class="btn primary" type="submit" data-i18n="login">Log in</button>
+        </form>
+
+        <form id="form-register" class="hidden" onsubmit="return doRegister(event)">
+          <label data-i18n="fullName">Full name</label>
+          <input id="reg-name" type="text" required data-i18n-ph="fullNamePh" placeholder="Your name as on your ID">
+          <label data-i18n="nationalId">National ID number</label>
+          <input id="reg-nid" type="text" inputmode="numeric" required placeholder="01234567890">
+          <label data-i18n="phone">Phone number</label>
+          <input id="reg-phone" type="tel" placeholder="09XXXXXXXX" required autocomplete="tel">
+          <label data-i18n="choosePin">Choose a PIN (4–6 digits)</label>
+          <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required>
+          <label class="check-row">
+            <input id="reg-merchant" type="checkbox">
+            <span data-i18n="merchantAccount">This is a business account (shop / restaurant)</span>
+          </label>
+          <button class="btn primary" type="submit" data-i18n="continue">Continue</button>
+        </form>
+
+        <form id="form-verify" class="hidden" onsubmit="return doVerify(event)">
+          <p class="hint" id="verify-hint"></p>
+          <label data-i18n="otpLabel">SMS verification code</label>
+          <input id="verify-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required>
+          <button class="btn primary" type="submit" data-i18n="verify">Verify</button>
+        </form>
+
+        <p id="auth-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen hidden">
+      <header class="topbar">
+        <div>
+          <div class="greeting" id="home-name"></div>
+          <div class="sub" id="home-phone"></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="lang-toggle" onclick="toggleLang()">ع/EN</button>
+          <button class="icon-btn" onclick="doLogout()" title="Log out">⎋</button>
+        </div>
+      </header>
+
+      <div class="balance-card">
+        <div class="balance-label" data-i18n="balance">Balance</div>
+        <div class="balance-amount"><span id="home-balance">0</span> <span class="cur">SYP</span></div>
+        <div class="badge hidden" id="merchant-badge" data-i18n="merchantBadge">Business account</div>
+      </div>
+
+      <div class="actions-grid">
+        <button class="action" onclick="goto('send')"><span class="ic">📤</span><span data-i18n="sendMoney">Send money</span></button>
+        <button class="action" onclick="goto('pay')"><span class="ic">🍽️</span><span data-i18n="payCode">Pay with code</span></button>
+        <button class="action" onclick="goto('topup')"><span class="ic">💵</span><span data-i18n="topup">Cash in</span></button>
+        <button class="action" onclick="goto('request')"><span class="ic">🧾</span><span data-i18n="requestPayment">Request payment</span></button>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="recentActivity">Recent activity</h3>
+        <ul id="tx-list" class="tx-list"></ul>
+        <p id="tx-empty" class="hint" data-i18n="noTx">No transactions yet.</p>
+      </div>
+    </section>
+
+    <!-- ============ SEND ============ -->
+    <section id="screen-send" class="screen hidden">
+      <header class="topbar"><button class="icon-btn" onclick="goto('home')">←</button><h2 data-i18n="sendMoney">Send money</h2></header>
+      <div class="card">
+        <form onsubmit="return doSend(event)">
+          <label data-i18n="recipientPhone">Recipient phone number</label>
+          <input id="send-phone" type="tel" placeholder="09XXXXXXXX" required onblur="resolveRecipient()">
+          <p id="send-recipient" class="hint hidden"></p>
+          <label data-i18n="amountSyp">Amount (SYP)</label>
+          <input id="send-amount" type="number" inputmode="numeric" min="1" required placeholder="10000">
+          <label data-i18n="noteOpt">Note (optional)</label>
+          <input id="send-note" type="text" maxlength="140" data-i18n-ph="notePh" placeholder="e.g. for the family">
+          <button class="btn primary" type="submit" data-i18n="send">Send</button>
+        </form>
+        <p id="send-error" class="error hidden"></p>
+        <div id="send-success" class="success hidden"></div>
+      </div>
+    </section>
+
+    <!-- ============ PAY WITH CODE ============ -->
+    <section id="screen-pay" class="screen hidden">
+      <header class="topbar"><button class="icon-btn" onclick="goto('home')">←</button><h2 data-i18n="payCode">Pay with code</h2></header>
+      <div class="card">
+        <p class="hint" data-i18n="payHint">Ask the restaurant or shop for their 6-character payment code.</p>
+        <form onsubmit="return lookupCode(event)">
+          <label data-i18n="paymentCode">Payment code</label>
+          <input id="pay-code" type="text" maxlength="6" class="code-input" placeholder="AB12CD" required
+                 oninput="this.value = this.value.toUpperCase()">
+          <button class="btn primary" type="submit" data-i18n="lookUp">Look up</button>
+        </form>
+        <div id="pay-confirm" class="hidden">
+          <div class="pay-summary">
+            <div><span data-i18n="payTo">Pay to</span>: <b id="pay-merchant"></b></div>
+            <div><span data-i18n="amount">Amount</span>: <b><span id="pay-amount"></span> SYP</b></div>
+            <div id="pay-note-row"><span data-i18n="note">Note</span>: <span id="pay-note"></span></div>
+          </div>
+          <button class="btn primary" onclick="confirmPay()" data-i18n="confirmPay">Confirm & pay</button>
+        </div>
+        <p id="pay-error" class="error hidden"></p>
+        <div id="pay-success" class="success hidden"></div>
+      </div>
+    </section>
+
+    <!-- ============ TOP UP ============ -->
+    <section id="screen-topup" class="screen hidden">
+      <header class="topbar"><button class="icon-btn" onclick="goto('home')">←</button><h2 data-i18n="topup">Cash in</h2></header>
+      <div class="card">
+        <p class="hint" data-i18n="topupHint">Hand cash to any SharqPay agent (local shop). The agent enters their code and the money appears in your wallet. In this demo, any 4-digit agent code works.</p>
+        <form onsubmit="return doTopup(event)">
+          <label data-i18n="agentCode">Agent code</label>
+          <input id="topup-agent" type="text" inputmode="numeric" maxlength="4" placeholder="1234" required>
+          <label data-i18n="amountSyp">Amount (SYP)</label>
+          <input id="topup-amount" type="number" inputmode="numeric" min="1" required placeholder="50000">
+          <button class="btn primary" type="submit" data-i18n="topup">Cash in</button>
+        </form>
+        <p id="topup-error" class="error hidden"></p>
+        <div id="topup-success" class="success hidden"></div>
+      </div>
+    </section>
+
+    <!-- ============ REQUEST PAYMENT (merchant) ============ -->
+    <section id="screen-request" class="screen hidden">
+      <header class="topbar"><button class="icon-btn" onclick="goto('home')">←</button><h2 data-i18n="requestPayment">Request payment</h2></header>
+      <div class="card">
+        <p class="hint" data-i18n="requestHint">Create a payment code and show it to your customer — at the table, at the counter, or on your website's checkout page.</p>
+        <form onsubmit="return doRequest(event)">
+          <label data-i18n="amountSyp">Amount (SYP)</label>
+          <input id="req-amount" type="number" inputmode="numeric" min="1" required placeholder="25000">
+          <label data-i18n="noteOpt">Note (optional)</label>
+          <input id="req-note" type="text" maxlength="140" data-i18n-ph="reqNotePh" placeholder="e.g. Table 4 — dinner">
+          <button class="btn primary" type="submit" data-i18n="createCode">Create code</button>
+        </form>
+        <div id="req-result" class="hidden">
+          <div class="big-code" id="req-code"></div>
+          <p class="hint center"><span data-i18n="showCode">Show this code to the customer</span> · <b><span id="req-amount-show"></span> SYP</b></p>
+          <p class="hint center" id="req-status" data-i18n="waitingPayment">Waiting for payment…</p>
+        </div>
+        <p id="req-error" class="error hidden"></p>
+      </div>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
